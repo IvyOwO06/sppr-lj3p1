@@ -20,6 +20,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def root():
+    return {"status": "ok", "service": "sppr"}
+
+
 app.include_router(auth_router)
 app.include_router(player_router)
 app.include_router(score_router)
